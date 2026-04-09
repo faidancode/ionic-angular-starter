@@ -1,0 +1,40 @@
+<div class="pagination-footer">
+  <div class="pagination-left">
+    <div class="limit-selector">
+      Baris per halaman:
+      <ion-select
+        interface="popover"
+        [value]="limit()"
+        (ionChange)="onLimitChange($event)"
+      >
+        <ion-select-option [value]="10">10</ion-select-option>
+        <ion-select-option [value]="25">25</ion-select-option>
+        <ion-select-option [value]="50">50</ion-select-option>
+      </ion-select>
+    </div>
+
+    <span class="divider">|</span>
+
+    <div class="info">
+      Menampilkan {{ currentItemsCount() }} dari {{ totalItems() }} Data
+    </div>
+  </div>
+
+  <div class="pagination-controls">
+    <div class="nav-buttons">
+      <ion-button
+        fill="clear"
+        [disabled]="currentPage() === 1"
+        (click)="prevPage()"
+      >
+        <ion-icon name="chevron-back-outline" slot="start"></ion-icon> Prev
+      </ion-button>
+
+      <span class="page-num">Halaman {{ currentPage() }}</span>
+
+      <ion-button fill="clear" [disabled]="!hasMore()" (click)="nextPage()">
+        Next <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+</div>

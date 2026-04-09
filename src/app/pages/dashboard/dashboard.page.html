@@ -1,0 +1,97 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="white">
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary" />
+    </ion-buttons>
+    <ion-title color="primary">Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="industrial-bg">
+  <div class="header-section">
+    <p class="welcome-text">
+      Selamat datang, <span>{{ auth.currentUser()?.email }}</span>
+    </p>
+    <h1 class="page-title">Dashboard</h1>
+  </div>
+
+  @if (dashboardService.summary(); as s) {
+  <div class="bento-grid">
+    <div
+      class="bento-item tall primary-box"
+      [routerLink]="['/employees']"
+      routerDirection="forward"
+    >
+      <div class="inner">
+        <ion-icon name="person-outline" class="bg-icon"></ion-icon>
+        <span class="label">TOTAL KARYAWAN AKTIF</span>
+        <div class="value">{{ s.totalKaryawanAktif }}</div>
+        <div class="status-indicator"><span class="dot"></span> AKTIF</div>
+      </div>
+    </div>
+
+    <div class="bento-item-group">
+      <div
+        class="bento-item half dark"
+        [routerLink]="['/employees']"
+        routerDirection="forward"
+      >
+        <div class="inner">
+          <ion-icon name="male-outline" class="bg-icon"></ion-icon>
+          <span class="label">KARYAWAN LAKI-LAKI</span>
+          <div class="value-sm">{{ s.totalKaryawanLakiLaki }}</div>
+        </div>
+      </div>
+      <div
+        class="bento-item half orange"
+        [routerLink]="['/employees']"
+        routerDirection="forward"
+      >
+        <div class="inner">
+          <ion-icon name="female-outline" class="bg-icon"></ion-icon>
+          <span class="label">KARYAWAN PEREMPUAN</span>
+          <div class="value-sm">{{ s.totalKaryawanPerempuan }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="bento-item wide outline"
+      [routerLink]="['/employees']"
+      routerDirection="forward"
+    >
+      <div class="split-info">
+        <div class="info-block">
+          <span class="label">KARYAWAN PERMANEN</span>
+          <div class="value-md">{{ s.totalKaryawanStatusPermanen }}</div>
+        </div>
+        <div class="divider"></div>
+        <div class="info-block">
+          <span class="label">KARYAWAN KONTRAK</span>
+          <div class="value-md">{{ s.totalKaryawanStatusKontrak }}</div>
+        </div>
+      </div>
+    </div>
+
+    @if (auth.currentUser()?.role === 'User') { @if
+    (dashboardService.positionsTotal(); as p) {
+    <div
+      class="bento-item wide secondary-box"
+      [routerLink]="['/positions']"
+      routerDirection="forward"
+    >
+      <div class="inner">
+        <ion-icon name="briefcase-outline" class="bg-icon"></ion-icon>
+        <span class="label">JABATAN TERSEDIA</span>
+        <div class="value-md">{{ p.totalJabatanTersedia }}</div>
+      </div>
+    </div>
+    } }
+  </div>
+  } @else {
+  <div class="loader-container">
+    <ion-spinner name="lines-sharp"></ion-spinner>
+    <p>SYNCHRONIZING DATA...</p>
+  </div>
+  }
+</ion-content>

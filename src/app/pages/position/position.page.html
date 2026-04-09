@@ -1,0 +1,146 @@
+<app-header
+  [title]="'DATA JABATAN'"
+  [showAddButton]="auth.isAdmin()"
+  addLabel="TAMBAH JABATAN"
+  (onAddClick)="openAddModal()"
+/>
+
+<ion-content
+  class="industrial-bg"
+  [scrollEvents]="true"
+  (ionScroll)="onContentScroll($event)"
+>
+  <div class="page-header-context">
+    <h1>Daftar Jabatan</h1>
+    <p>Kelola daftar jabatan.</p>
+
+    <div class="search-container">
+      <ion-searchbar
+        placeholder="Cari Jabatan..."
+        (ionInput)="onSearch($event)"
+        class="industrial-searchbar"
+        animated="true"
+        mode="md"
+      >
+      </ion-searchbar>
+    </div>
+  </div>
+
+  <app-loader
+    [isVisible]="positionService.loading()"
+    message="Memuat data jabatan..."
+  >
+  </app-loader>
+
+  @if (positionService.positions().length > 0) {
+  <div class="table-container ion-hide-md-down">
+    <table class="ledger-table">
+      <thead>
+        <tr>
+          <th (click)="onSort('name')" style="cursor: pointer">
+            <div class="flex-center-gap">
+              Nama Jabatan
+              <ion-icon
+                [name]="sortState().field === 'name' ? (sortState().direction === 'asc' ? 'arrow-up' : 'arrow-down') : 'swap-vertical-outline'"
+                [color]="sortState().field === 'name' ? 'primary' : 'medium'"
+              >
+              </ion-icon>
+            </div>
+          </th>
+          <th style="width: 150px">Status</th>
+          @if (auth.isAdmin()) {
+          <th style="width: 120px; text-align: right">Aksi</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (pos of positionService.positions(); track pos.id) {
+        <tr>
+          <td>
+            <div class="flex-center-gap">
+              <strong>{{ pos.name }}</strong>
+            </div>
+          </td>
+          <td>
+            <ion-badge
+              [class]="pos.isActive ? 'badge-active' : 'badge-inactive'"
+            >
+              {{ pos.isActive ? 'Aktif' : 'Non-Aktif' }}
+            </ion-badge>
+          </td>
+          @if (auth.isAdmin()) {
+          <td>
+            <div class="action-group">
+              <button class="icon-btn edit" (click)="openEditModal(pos)">
+                <ion-icon name="create-outline"></ion-icon>
+              </button>
+              <button class="icon-btn delete" (click)="confirmDelete(pos)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </div>
+          </td>
+          }
+        </tr>
+        }
+      </tbody>
+    </table>
+
+    <app-pagination
+      [currentPage]="positionService.page()"
+      [limit]="positionService.limit()"
+      [totalItems]="positionService.total()"
+      [currentItemsCount]="positionService.positions().length"
+      [hasMore]="positionService.hasMore()"
+      (limitChange)="positionService.updateLimit($event)"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  </div>
+
+  <div class="mobile-grid ion-hide-md-up">
+    @for (pos of positionService.positions(); track pos.id) {
+    <div class="industrial-card">
+      <div class="card-top">
+        <div class="avatar-box sm">
+          <ion-icon name="ribbon-outline" color="primary"></ion-icon>
+        </div>
+        <div class="basic-info">
+          <h3>{{ pos.name }}</h3>
+        </div>
+        <ion-badge [class]="pos.isActive ? 'badge-active' : 'badge-inactive'">
+          {{ pos.isActive ? 'Aktif' : 'Non-Aktif' }}
+        </ion-badge>
+      </div>
+
+      <div class="card-bottom">
+        @if (auth.isAdmin()) {
+        <div></div>
+        <div class="admin-actions">
+          <button class="icon-btn-sm edit" (click)="openEditModal(pos)">
+            <ion-icon name="create-outline"></ion-icon>
+          </button>
+          <button class="icon-btn-sm delete" (click)="confirmDelete(pos)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+
+  } @else if (!positionService.loading()) {
+  <div class="empty-state">
+    <div class="empty-icon-box">
+      <ion-icon name="layers-outline"></ion-icon>
+    </div>
+    <h2>Data Kosong</h2>
+    <p>Belum ada data jabatan yang terdaftar dalam sistem.</p>
+  </div>
+  } @if (showScrollToTop()) {
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="scrollToTop()" color="primary" size="small">
+      <ion-icon name="arrow-up-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  }
+</ion-content>

@@ -1,0 +1,74 @@
+<ion-content class="industrial-bg">
+  <div class="login-wrapper">
+    <div class="login-header">
+      <div class="logo-box">
+        <img src="assets/icon/ba-logo.png" alt="Logo" />
+      </div>
+      <h1 class="app-title">Staff <span>Trace</span></h1>
+      <p class="app-subtitle">Sistem Manajemen Karyawan</p>
+    </div>
+
+    <div class="login-panel">
+      <div class="input-group">
+        <ion-label>Email Address</ion-label>
+        <div class="input-wrapper">
+          <ion-icon name="mail-outline"></ion-icon>
+          <ion-input
+            fill="none"
+            class="custom-input"
+            type="email"
+            placeholder="nama@perusahaan.com"
+            [(ngModel)]="email"
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <ion-label>Password</ion-label>
+        <div class="input-wrapper">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <ion-input
+            fill="none"
+            class="custom-input"
+            [type]="showPassword() ? 'text' : 'password'"
+            placeholder="••••••••"
+            [(ngModel)]="password"
+            autocomplete="current-password"
+          ></ion-input>
+          <ion-button
+            fill="clear"
+            slot="end"
+            (click)="togglePassword()"
+            class="eye-btn"
+          >
+            <ion-icon
+              [name]="showPassword() ? 'eye-off-outline' : 'eye-outline'"
+            ></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      @if (errorMsg()) {
+      <div class="error-banner">
+        <ion-icon name="alert-circle"></ion-icon>
+        <span>{{ errorMsg() }}</span>
+      </div>
+      }
+
+      <div class="action-section">
+        <ion-button
+          class="login-submit-btn"
+          (click)="onLogin()"
+          [disabled]="loading()"
+        >
+          @if (loading()) {
+          <ion-spinner name="crescent"></ion-spinner>
+          } @else { MASUK KE SISTEM }
+        </ion-button>
+      </div>
+    </div>
+
+    <p class="footer-version">v0.0.1 Build-Release</p>
+  </div>
+</ion-content>

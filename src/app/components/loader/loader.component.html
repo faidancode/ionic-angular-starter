@@ -1,0 +1,18 @@
+@if (isVisible()) {
+  <div class="full-screen-loader">
+    <div class="loader-content">
+      <img
+        src="assets/icon/ba-logo.png"
+        alt="App Logo"
+        class="app-logo-pulse"
+      />
+
+      <div class="loader-details">
+        <ion-spinner name="crescent" color="primary"></ion-spinner>
+        @if (message()) {
+          <p class="loader-text">{{ message() }}</p>
+        }
+      </div>
+    </div>
+  </div>
+}
